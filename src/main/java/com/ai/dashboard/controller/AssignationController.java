@@ -2,7 +2,12 @@ package com.ai.dashboard.controller;
 
 import com.ai.dashboard.dto.UtilisateurTachesDTO;
 import com.ai.dashboard.model.Assignation;
+import com.ai.dashboard.model.Tache;
+import com.ai.dashboard.model.Utilisateur;
+import com.ai.dashboard.repository.AssignationRepository;
+import com.ai.dashboard.repository.UtilisateurRepository;
 import com.ai.dashboard.service.AssignationService;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -13,9 +18,17 @@ import java.util.List;
 public class AssignationController {
 
     private final AssignationService assignationService;
+    private final AssignationRepository assignationRepository;
+    private final UtilisateurRepository utilisateurRepository;
 
-    public AssignationController(AssignationService assignationService) {
+    public AssignationController(
+            AssignationService assignationService,
+            AssignationRepository assignationRepository,
+            UtilisateurRepository utilisateurRepository
+    ) {
         this.assignationService = assignationService;
+        this.assignationRepository = assignationRepository;
+        this.utilisateurRepository = utilisateurRepository;
     }
 
     @GetMapping
@@ -54,5 +67,26 @@ public class AssignationController {
     @GetMapping("/utilisateurs-taches")
     public List<UtilisateurTachesDTO> getUtilisateursAvecTaches() {
         return assignationService.getUtilisateursAvecTaches();
+    }
+
+    @GetMapping("/tache/{idTache}")
+    public List<Utilisateur> getUtilisateursParTache(@PathVariable Long idTache) {
+        return assignationRepository.findByTache_IdTache(idTache).stream()
+                .map(Assignation::getUtilisateur)
+                .distinct()
+                .toList();
+    }
+
+    @GetMapping("/mes-assignations")
+    public List<Tache> getMesTachesAssignees() {
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        Utilisateur user = utilisateurRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+
+        List<Assignation> assignations = assignationRepository.findByUtilisateurId(user.getId());
+
+        return assignations.stream()
+                .map(Assignation::getTache)
+                .toList();
     }
 }

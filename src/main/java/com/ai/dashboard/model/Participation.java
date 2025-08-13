@@ -5,7 +5,6 @@ import lombok.*;
 
 import java.time.LocalDate;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Data
@@ -20,10 +19,8 @@ public class Participation {
     private LocalDate dateAffectation;
 
     @ManyToOne
-    @JsonIgnore
     private Utilisateur utilisateur;
 
     @ManyToOne
-    @JsonIgnore
     private Projet projet;
 }

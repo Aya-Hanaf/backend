@@ -31,4 +31,9 @@ public class ParticipationController {
     public Participation getById(@PathVariable Long id) {
         return participationService.getById(id);
     }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        participationService.delete(id);
+    }
 }

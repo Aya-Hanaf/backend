@@ -35,7 +35,6 @@ public class Tache {
     }
 
     @ManyToOne
-    @JsonIgnore
     private Projet projet;
 
     @OneToMany(mappedBy = "tache")

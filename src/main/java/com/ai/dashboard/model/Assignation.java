@@ -2,10 +2,7 @@ package com.ai.dashboard.model;
 
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.time.LocalDate;
-
-import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Data
@@ -20,10 +17,11 @@ public class Assignation {
     private LocalDate dateAssignation;
 
     @ManyToOne
-    @JsonIgnore
     private Utilisateur utilisateur;
 
     @ManyToOne
-    @JsonIgnore
     private Tache tache;
+
+    @ManyToOne
+    private Projet projet;
 }

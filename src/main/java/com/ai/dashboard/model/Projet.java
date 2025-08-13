@@ -25,7 +25,6 @@ public class Projet {
 
     // Le chef de projet
     @ManyToOne
-    @JsonIgnore
     private Utilisateur chefDeProjet;
 
     // Liste des participations (membres affectés)

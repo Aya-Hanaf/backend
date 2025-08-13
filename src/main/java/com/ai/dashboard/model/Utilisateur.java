@@ -11,7 +11,7 @@ public class Utilisateur {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idUtilisateur;
+    private Long id;
 
     private String nom;
     private String prenom;
@@ -22,6 +22,7 @@ public class Utilisateur {
     private Role role;
 
     public enum Role {
+        ADMIN,
         CHEF_DE_PROJET,
         MEMBRE
     }

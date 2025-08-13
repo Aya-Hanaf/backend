@@ -1,5 +1,6 @@
 package com.ai.dashboard.controller;
 
+import com.ai.dashboard.dto.ProjetParticipantsDTO;
 import com.ai.dashboard.model.Projet;
 import com.ai.dashboard.service.ProjetService;
 import org.springframework.web.bind.annotation.*;
@@ -50,5 +51,10 @@ public class ProjetController {
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
         projetService.delete(id);
+    }
+
+    @GetMapping("/{id}/participants")
+    public ProjetParticipantsDTO getParticipants(@PathVariable Long id) {
+        return projetService.getParticipantsForProjet(id);
     }
 }
